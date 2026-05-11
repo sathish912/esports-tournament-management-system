@@ -36,13 +36,14 @@ const Dashboard = () => {
     try {
       const baseRequests = [
         axios.get('http://localhost:8000/tournaments/'),
-        axios.get('http://localhost:8000/matches/'),
-        axios.get('http://localhost:8000/users/')
+        axios.get('http://localhost:8000/matches/')
       ];
+      
       if (!isAdmin) {
         baseRequests.push(axios.get('http://localhost:8000/tournaments/user/my-tournaments'));
         baseRequests.push(axios.get('http://localhost:8000/matches/user/my-matches'));
       } else {
+        baseRequests.push(axios.get('http://localhost:8000/users/'));
         baseRequests.push(axios.get('http://localhost:8000/tournaments/registrations/pending'));
       }
       
@@ -51,12 +52,12 @@ const Dashboard = () => {
       
       const completed = results[1].data.filter(m => m.winner_id != null).sort((a,b) => new Date(b.scheduled_at) - new Date(a.scheduled_at));
       setAllCompletedMatches(completed);
-      setUsers(results[2].data);
 
       if (!isAdmin) {
-        setMyRegistrations(results[3].data);
-        setMyMatches(results[4].data);
+        setMyRegistrations(results[2].data);
+        setMyMatches(results[3].data);
       } else {
+        setUsers(results[2].data);
         setPendingRegistrations(results[3].data);
       }
     } catch (error) {
