@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-gray-100 font-sans antialiased;
+  }
+}
+
+.app-shell {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(rgba(2, 6, 23, 0.82), rgba(2, 6, 23, 0.9)),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.app-main {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.2), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.18), transparent 35%);
+}
+
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl rounded-xl;
+}
